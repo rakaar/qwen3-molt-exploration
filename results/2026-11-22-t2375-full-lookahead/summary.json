@@ -1,0 +1,3480 @@
+{
+  "status": "complete",
+  "feature": "L29-T2375",
+  "scope": "All 100 original held-out cases per method, both frozen descriptions, up to 16 recorded suffix tokens.",
+  "exact_historical_judge_reproduction": false,
+  "runtime": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.20.2",
+    "vllm": "0.33.0",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "compute_capability": [
+      8,
+      6
+    ],
+    "judge_repo": "vrfai/Qwen3.8-27B-NVFP4",
+    "judge_revision": "1561c70b22784dba7c6943b3271fc5f185adda01",
+    "native_NVFP4_arithmetic": false,
+    "backend": "Marlin NVFP4 weights with BF16 activations on Ampere",
+    "exact_historical_judge_reproduction": false,
+    "max_model_len": 4096,
+    "max_num_seqs": 1,
+    "gpu_memory_utilization": 0.95,
+    "enforce_eager": true,
+    "language_model_only": true,
+    "temperature": 0,
+    "max_tokens": 32,
+    "enable_thinking": false,
+    "flashinfer_sampler": false,
+    "longest_prompt_tokens": 1075,
+    "source_sha256": {
+      "fetch_model.py": "6cca8c20c05e7d97967590df08fe26dd51f167061ae9356e00cd12422e59ec5b",
+      "run.py": "415cef0a7811e3ed2efb88e2f0f8fa69d411bc328dabfadd727be53548c27071"
+    },
+    "started_utc": "2026-11-21T20:17:15.260642+00:00"
+  },
+  "protocol": {
+    "subject_feature": "L29-T2375",
+    "judge_repo": "vrfai/Qwen3.8-27B-NVFP4",
+    "judge_revision": "1561c70b22784dba7c6943b3271fc5f185adda01",
+    "methods": [
+      "detection",
+      "fuzz",
+      "active_fuzz"
+    ],
+    "arms": [
+      "baseline",
+      "candidate"
+    ],
+    "temperature": 0,
+    "max_tokens": 32,
+    "enable_thinking": false,
+    "source_sha256": {
+      "results/2026-11-10-t2375-pre11-coverage/counts.json": "e98a1207aa5438d27d523999271b29b95e9af899226c50296316a1bad7b29c13",
+      "results/2026-11-10-t2375-pre11-coverage/recovered-windows.json": "8c33080a73f96ce370c333779b4de4e74c239ecf8070dc6cf098637ba0037a41",
+      "comparisons/2026-11-09-t2375-explanation/original-campaign/features/2375.json": "5718e8ab1b6122bc8faaf71b0908470c0b27f528095aba183c0c441295b464fe",
+      "results/2026-11-09-t2375-explanation-refinement/heldout-plan.json": "4574f5808fddc715432297bfc8a9f1f64975d41f9414b00af1b280cd156a30ea"
+    },
+    "expected_active_fuzz_runtime_sha256": "bc687574ee5698e54b580d9fb97ed497f0bc96e12c016a9a1e06048ad5619aa1",
+    "expected_judge_verification_sha256": "7514f9eb88ad0aa6f680fcf355808b3262cc4f916350a945bd4b2eae7c07a23e",
+    "baseline_sha256": "1387891255aa34aa61b15db5b94993b2b518cf2030792fcbdc36c618c9cb4be9",
+    "candidate_sha256": "dc149e8b122d8c553276c5807972a529ab4e5495d246363cd16463e6cbf6c00f",
+    "frozen_at_utc": "2026-11-21T20:09:37.929237+00:00",
+    "existing_judge_root": "/workspace/full-lookahead",
+    "maximum_runtime_minutes": 40,
+    "requests": 600,
+    "unique_request_bodies": 500,
+    "cases_per_method": {
+      "detection": 100,
+      "fuzz": 100,
+      "active_fuzz": 100
+    },
+    "lookahead_subject_tokens": 16,
+    "length_distribution": {
+      "16": 98,
+      "0": 1,
+      "14": 1
+    },
+    "heldout_plan_sha256": "e0f0b438fc1ee2655fc18d344c5db4a2137629a8f37b1926d59f2d8f0ce09a77",
+    "windows_sha256": "0efe6c5189ff4ff6c7ad7377328568ba310364f34ec5a01a419df572b8345ea0",
+    "selection": "All original, seed-42 campaign evaluation cases; no exclusion by semantic category or outcome.",
+    "interpretation": "Extended-context classification of the original labels; suffix is unhighlighted. Prefix scores are reused from the verified same-judge runs."
+  },
+  "methods": {
+    "detection": {
+      "baseline": {
+        "total": 100,
+        "valid": 100,
+        "parse_failures": 0,
+        "tp": 27,
+        "tn": 50,
+        "fp": 0,
+        "fn": 23,
+        "accuracy": 0.77,
+        "balanced_accuracy": 0.77
+      },
+      "candidate": {
+        "total": 100,
+        "valid": 100,
+        "parse_failures": 0,
+        "tp": 40,
+        "tn": 50,
+        "fp": 0,
+        "fn": 10,
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.9
+      },
+      "corrected": 13,
+      "regressed": 0,
+      "paired_valid": 100,
+      "pairs": [
+        {
+          "row_index": 0,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 1,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 2,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 3,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 4,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 5,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 6,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 7,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 8,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 9,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 10,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 11,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 12,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 13,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 14,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 15,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 16,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 17,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 18,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 19,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 20,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 21,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 22,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 23,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 24,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 25,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 26,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 27,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 28,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 29,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 30,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 31,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 32,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 33,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 34,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 35,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 36,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 37,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 38,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 39,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 40,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 41,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 42,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 43,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 44,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 45,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 46,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 47,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 48,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 49,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 50,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 51,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 52,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 53,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 54,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 55,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 56,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 57,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 58,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 59,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 60,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 61,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 62,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 63,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 64,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 65,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 66,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 67,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 68,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 69,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 70,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 71,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 72,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 73,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 74,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 75,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 76,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 77,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 78,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 79,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 80,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 81,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 82,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 83,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 84,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 85,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 86,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 87,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 88,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 89,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 90,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 91,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 92,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 93,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 94,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 95,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 96,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 97,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 98,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 99,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        }
+      ]
+    },
+    "fuzz": {
+      "baseline": {
+        "total": 100,
+        "valid": 100,
+        "parse_failures": 0,
+        "tp": 26,
+        "tn": 50,
+        "fp": 0,
+        "fn": 24,
+        "accuracy": 0.76,
+        "balanced_accuracy": 0.76
+      },
+      "candidate": {
+        "total": 100,
+        "valid": 100,
+        "parse_failures": 0,
+        "tp": 41,
+        "tn": 50,
+        "fp": 0,
+        "fn": 9,
+        "accuracy": 0.91,
+        "balanced_accuracy": 0.9099999999999999
+      },
+      "corrected": 15,
+      "regressed": 0,
+      "paired_valid": 100,
+      "pairs": [
+        {
+          "row_index": 0,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 1,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 2,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 3,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 4,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 5,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 6,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 7,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 8,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 9,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 10,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 11,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 12,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 13,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 14,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 15,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 16,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 17,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 18,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 19,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 20,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 21,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 22,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 23,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 24,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 25,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 26,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 27,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 28,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 29,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 30,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 31,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 32,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 33,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 34,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 35,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 36,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 37,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 38,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 39,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 40,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 41,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 42,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 43,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 44,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 45,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 46,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 47,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 48,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 49,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 50,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 51,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 52,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 53,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 54,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 55,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 56,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 57,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 58,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 59,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 60,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 61,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 62,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 63,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 64,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 65,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 66,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 67,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 68,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 69,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 70,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 71,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 72,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 73,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 74,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 75,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 76,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 77,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 78,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 79,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 80,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 81,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 82,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 83,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 84,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 85,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 86,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 87,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 88,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 89,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 90,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 91,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 92,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 93,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 94,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 95,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 96,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 97,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 98,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 99,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        }
+      ]
+    },
+    "active_fuzz": {
+      "baseline": {
+        "total": 100,
+        "valid": 100,
+        "parse_failures": 0,
+        "tp": 26,
+        "tn": 50,
+        "fp": 0,
+        "fn": 24,
+        "accuracy": 0.76,
+        "balanced_accuracy": 0.76
+      },
+      "candidate": {
+        "total": 100,
+        "valid": 100,
+        "parse_failures": 0,
+        "tp": 41,
+        "tn": 49,
+        "fp": 1,
+        "fn": 9,
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.8999999999999999
+      },
+      "corrected": 15,
+      "regressed": 1,
+      "paired_valid": 100,
+      "pairs": [
+        {
+          "row_index": 0,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 1,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 2,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 3,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 4,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 5,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 6,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 7,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 8,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 9,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 10,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 11,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 12,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 13,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 14,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 15,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 16,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 17,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 18,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 19,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 20,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 21,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 22,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 23,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 24,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 25,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 26,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 27,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 28,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 29,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 30,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 31,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 32,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 33,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 34,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 35,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 36,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 37,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 38,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 39,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 40,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 41,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 42,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 43,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 44,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 45,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 46,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 47,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 48,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 49,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 50,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 51,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 52,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 53,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 54,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 55,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 56,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 57,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 58,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 59,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 60,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 61,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 62,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 63,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 64,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 65,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 66,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 67,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 68,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 69,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 70,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 71,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 72,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 73,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 74,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 75,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 76,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 77,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 78,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 79,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 80,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 81,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 82,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 83,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 84,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 85,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 86,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 87,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 88,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 89,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 90,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": true
+        },
+        {
+          "row_index": 91,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 92,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 93,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 94,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 95,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 96,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": true,
+            "candidate": true
+          },
+          "baseline": true,
+          "candidate": true
+        },
+        {
+          "row_index": 97,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 98,
+          "activating": true,
+          "role": "positive",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        },
+        {
+          "row_index": 99,
+          "activating": false,
+          "role": "negative",
+          "prefix_only_predictions": {
+            "baseline": false,
+            "candidate": false
+          },
+          "baseline": false,
+          "candidate": false
+        }
+      ]
+    }
+  },
+  "requests": 600,
+  "elapsed_seconds": 563.7347777020004,
+  "description_unchanged": true,
+  "highlights_unchanged": true,
+  "lookahead_subject_tokens": 16,
+  "same_positive_fuzz_active_fuzz_predictions": true,
+  "followup_on_previously_evaluated_cases": true,
+  "subgroup_previously_inspected": 12
+}

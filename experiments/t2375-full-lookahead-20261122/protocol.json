@@ -1,0 +1,47 @@
+{
+  "subject_feature": "L29-T2375",
+  "judge_repo": "vrfai/Qwen3.8-27B-NVFP4",
+  "judge_revision": "1561c70b22784dba7c6943b3271fc5f185adda01",
+  "methods": [
+    "detection",
+    "fuzz",
+    "active_fuzz"
+  ],
+  "arms": [
+    "baseline",
+    "candidate"
+  ],
+  "temperature": 0,
+  "max_tokens": 32,
+  "enable_thinking": false,
+  "source_sha256": {
+    "results/2026-11-10-t2375-pre11-coverage/counts.json": "e98a1207aa5438d27d523999271b29b95e9af899226c50296316a1bad7b29c13",
+    "results/2026-11-10-t2375-pre11-coverage/recovered-windows.json": "8c33080a73f96ce370c333779b4de4e74c239ecf8070dc6cf098637ba0037a41",
+    "comparisons/2026-11-09-t2375-explanation/original-campaign/features/2375.json": "5718e8ab1b6122bc8faaf71b0908470c0b27f528095aba183c0c441295b464fe",
+    "results/2026-11-09-t2375-explanation-refinement/heldout-plan.json": "4574f5808fddc715432297bfc8a9f1f64975d41f9414b00af1b280cd156a30ea"
+  },
+  "expected_active_fuzz_runtime_sha256": "bc687574ee5698e54b580d9fb97ed497f0bc96e12c016a9a1e06048ad5619aa1",
+  "expected_judge_verification_sha256": "7514f9eb88ad0aa6f680fcf355808b3262cc4f916350a945bd4b2eae7c07a23e",
+  "baseline_sha256": "1387891255aa34aa61b15db5b94993b2b518cf2030792fcbdc36c618c9cb4be9",
+  "candidate_sha256": "dc149e8b122d8c553276c5807972a529ab4e5495d246363cd16463e6cbf6c00f",
+  "frozen_at_utc": "2026-11-21T20:09:37.929237+00:00",
+  "existing_judge_root": "/workspace/full-lookahead",
+  "maximum_runtime_minutes": 40,
+  "requests": 600,
+  "unique_request_bodies": 500,
+  "cases_per_method": {
+    "detection": 100,
+    "fuzz": 100,
+    "active_fuzz": 100
+  },
+  "lookahead_subject_tokens": 16,
+  "length_distribution": {
+    "16": 98,
+    "0": 1,
+    "14": 1
+  },
+  "heldout_plan_sha256": "e0f0b438fc1ee2655fc18d344c5db4a2137629a8f37b1926d59f2d8f0ce09a77",
+  "windows_sha256": "0efe6c5189ff4ff6c7ad7377328568ba310364f34ec5a01a419df572b8345ea0",
+  "selection": "All original, seed-42 campaign evaluation cases; no exclusion by semantic category or outcome.",
+  "interpretation": "Extended-context classification of the original labels; suffix is unhighlighted. Prefix scores are reused from the verified same-judge runs."
+}

@@ -4,6 +4,10 @@ Results, figures, and code from exploratory Qwen3-4B experiments. The original 2
 
 **[Explore the four selected results](https://rakaar.github.io/qwen3-molt-exploration/)** — large → cold, spider → ant / eight → six, passage-grounded abstention, and refusal despite authorization. Each panel links to its full report. [Earlier research notebook](exploration.html).
 
+## Rescoring the T2375 description
+
+The report compares both descriptions at the original cutoff and with up to 16 following tokens. It includes all 29 incorrect judgments across 12 distinct passages. [Score table and missed cases](https://rakaar.github.io/qwen3-molt-exploration/sites/t2375-description-rescore/) · [Paired scores and analysis](results/2026-11-22-t2375-full-lookahead/)
+
 ## When does T2375 fire on “water”?
 
 In a random sample of 1,000 UltraChat occurrences, T2375 fired on 157/179 noun-modifier cases and 78/497 standalone nouns. Removing its contribution at “water” changed the recorded continuation’s probability by −0.04 percentage points on average across the 179 modifier cases. Across all 310 firing occurrences, the matched active control changed the next-token distribution more than T2375 in 206 cases. [Paired KL measurements](results/2026-11-21-water-active-kl-control/) show the full comparison. [Open the interactive report](https://rakaar.github.io/qwen3-molt-exploration/sites/t2375-water-cards/) · [Analysis and data](results/2026-11-21-water-modifier-ablation/) · [Website source](sites/t2375-water-cards/)
