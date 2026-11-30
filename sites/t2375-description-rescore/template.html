@@ -6,9 +6,13 @@
 <h1>Rescoring the T2375 description</h1>
 <p class="lead">With up to 16 more tokens of context, adding the eleven-related activation pattern to the water description raised accuracy by 13–15 percentage points across the three methods.</p>
 <div class="scroller"><table aria-label="Correct classifications out of 100 per method"><thead><tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">Original cutoff</th><th colspan="2" scope="colgroup">Extended input</th></tr><tr><th scope="col">Original description</th><th scope="col">Revised description</th><th scope="col">Original description</th><th scope="col">Revised description</th></tr></thead><tbody>{{TABLE}}</tbody></table></div>
-<p class="fine">Each row uses 50 activating examples and 50 controls. The old scores come from earlier runs with the same judge. Each comparison keeps the cases and target labels fixed.</p>
+<p class="fine">Qwen3.8-27B judged 50 activating examples and 50 controls per method. Each column uses the same cases and target labels.</p>
 <details><summary>Read both descriptions</summary><p><b>Original.</b> {{ORIGINAL}}</p><p><b>Revised.</b> {{DESCRIPTION}}</p></details>
-<section id="errors"><h2>What did the judge still get wrong?</h2>
+<section aria-labelledby="judge-comparison" style="margin-top:24px"><h2 id="judge-comparison">Judge comparison</h2>
+<p class="fine">Both judges saw the revised description and the same extended input, including up to 16 continuation tokens. Each score counts correct classifications out of 100.</p>
+<div class="scroller"><table aria-labelledby="judge-comparison"><thead><tr><th scope="col">Method</th><th scope="col">Qwen3.8-27B</th><th scope="col">Astra 6.2 medium</th><th scope="col">Change</th></tr></thead><tbody>{{JUDGES}}</tbody></table></div>
+<p class="fine">Change is in percentage points (pp). Qwen ran with thinking disabled. Astra used medium reasoning effort and judged each distinct prompt once. Fuzz and Active Fuzz share 50 identical prompts. <a href="https://github.com/rakaar/qwen3-molt-exploration/blob/main/results/2026-12-01-t2375-astra-judge/paired-scores.csv">Compare case-level decisions</a>.</p></section>
+<section id="errors"><h2>What did Qwen still get wrong?</h2>
 <p class="findings"><b>Detection missed 10 activating passages</b>, including two where the added text completed the year 2011. <b>Fuzz missed nine sets of active highlights</b>, including “ober and” just before “november”. <b>Active Fuzz missed the same nine</b> and accepted one inactive highlight, the comma after “salsa” in a recipe followed by step 11.</p>
 <p class="fine">Detection asks whether the passage contains an activation. Fuzz asks whether the marked tokens fit the description. Active Fuzz also tests inactive marks inside activating passages. The judge returned only yes or no.</p>
 <div class="controls" role="group" aria-label="Filter errors by method"><button type="button" data-filter="all" aria-pressed="true">All methods</button>{{FILTERS}}</div>

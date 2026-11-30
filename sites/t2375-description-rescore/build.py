@@ -92,13 +92,21 @@ def card(fingerprint, rows):
 
 cards = ''.join(card(fingerprint,g) for fingerprint,g in sorted(groups.items(),key=lambda item:min(list(TITLES).index((m,r['row'])) for m,r in item[1].items() if (m,r['row']) in TITLES)))
 table = []
+judges = []
+astra = read(ROOT/'results/2026-12-01-t2375-astra-judge/summary.json')['methods']
 for m,name in NAMES.items():
     sc = scores[m]['scores']
     assert errors[m] == 100-sc['candidate_extended']
     table.append(f'<tr><th scope="row">{name}</th>'+''.join(f'<td>{sc[k]}%</td>' for k in ['baseline_prefix','candidate_prefix','baseline_extended','candidate_extended'])+'</tr>')
+    result = astra[m]
+    qwen, new_judge = result['qwen_correct'], result['astra_correct']
+    assert result['n'] == 100 and qwen == sc['candidate_extended']
+    delta = new_judge - qwen
+    change = f'{delta:+d}' if delta else '0'
+    judges.append(f'<tr><th scope="row">{name}</th><td>{qwen}%</td><td>{new_judge}%</td><td>{change} pp</td></tr>')
 filters = ''.join(f'<button type="button" data-filter="{m}" aria-pressed="false">{name} · {errors[m]}</button>' for m,name in NAMES.items())
 page = (SITE/'template.html').read_text()
-for k,v in dict(TABLE=''.join(table),CARDS=cards,FILTERS=filters,UNIQUE=str(len(groups)),
+for k,v in dict(TABLE=''.join(table),JUDGES=''.join(judges),CARDS=cards,FILTERS=filters,UNIQUE=str(len(groups)),
                 DESCRIPTION=escape((STUDY/'candidate-explanation.txt').read_text().strip()),
                 ORIGINAL=escape((STUDY/'baseline-explanation.txt').read_text().strip())).items():
     page = page.replace('{{'+k+'}}',v)

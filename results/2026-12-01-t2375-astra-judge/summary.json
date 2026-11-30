@@ -1,0 +1,31 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "medium",
+  "distinct_prompts": 250,
+  "methods": {
+    "detection": {
+      "n": 100,
+      "activating": 50,
+      "qwen_correct": 90,
+      "astra_correct": 90,
+      "corrected": 0,
+      "regressed": 0
+    },
+    "fuzz": {
+      "n": 100,
+      "activating": 50,
+      "qwen_correct": 91,
+      "astra_correct": 92,
+      "corrected": 2,
+      "regressed": 1
+    },
+    "active_fuzz": {
+      "n": 100,
+      "activating": 50,
+      "qwen_correct": 90,
+      "astra_correct": 92,
+      "corrected": 3,
+      "regressed": 1
+    }
+  }
+}
