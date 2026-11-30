@@ -1,0 +1,408 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "feature_sha256": "8ae225a36fcfd920adf9cd06aacfbcc53011343b0fbb4e8880cc7ff97111e57c",
+  "layer": 29,
+  "transform": 2375,
+  "gate_threshold": 0.5448488593101501,
+  "dtype": "bfloat16",
+  "torch": "2.7.1+cu126",
+  "transformers": "4.57.6",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "cases": [
+    {
+      "id": "thanksgiving",
+      "prompt": "In the United States, Thanksgiving falls on the fourth Thursday of",
+      "native": {
+        "p_november": 0.9294524709100642,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9294513463973999,
+            "rank": 1
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 1.1245126643188996e-06,
+            "rank": 46
+          }
+        ],
+        "top5": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9294513463973999,
+            "rank": 1
+          },
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.06732923537492752,
+            "rank": 2
+          },
+          {
+            "id": 1449,
+            "token": " every",
+            "probability": 0.0006600725464522839,
+            "rank": 3
+          },
+          {
+            "id": 1304,
+            "token": " __",
+            "probability": 0.0006600725464522839,
+            "rank": 3
+          },
+          {
+            "id": 264,
+            "token": " a",
+            "probability": 0.0005825119442306459,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.9370506418002833,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9370495080947876,
+            "rank": 1
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 1.1337054957039072e-06,
+            "rank": 45
+          }
+        ],
+        "top5": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9370495080947876,
+            "rank": 1
+          },
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.059903569519519806,
+            "rank": 2
+          },
+          {
+            "id": 1449,
+            "token": " every",
+            "probability": 0.0005872739129699767,
+            "rank": 3
+          },
+          {
+            "id": 1304,
+            "token": " __",
+            "probability": 0.0005872739129699767,
+            "rank": 3
+          },
+          {
+            "id": 264,
+            "token": " a",
+            "probability": 0.0005872739129699767,
+            "rank": 3
+          }
+        ]
+      },
+      "delta_november_pp": 0.759817089021908,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "In",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " United",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " States",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": ",",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " Thanksgiving",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " falls",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " on",
+          "gate": 1.0064513683319092,
+          "edited": true
+        },
+        {
+          "position": 8,
+          "token": " the",
+          "gate": 0.9877120852470398,
+          "edited": true
+        },
+        {
+          "position": 9,
+          "token": " fourth",
+          "gate": 0.9483605027198792,
+          "edited": true
+        },
+        {
+          "position": 10,
+          "token": " Thursday",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 11,
+          "token": " of",
+          "gate": 0.0,
+          "edited": false
+        }
+      ],
+      "sites": [
+        {
+          "position": 7,
+          "token": " on",
+          "gate": 1.0064513683319092,
+          "contribution_l2": 12.319727897644043,
+          "applied_delta_l2": 12.319832801818848
+        },
+        {
+          "position": 8,
+          "token": " the",
+          "gate": 0.9877120852470398,
+          "contribution_l2": 12.752480506896973,
+          "applied_delta_l2": 12.755033493041992
+        },
+        {
+          "position": 9,
+          "token": " fourth",
+          "gate": 0.9483605027198792,
+          "contribution_l2": 13.165112495422363,
+          "applied_delta_l2": 13.17030143737793
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "election",
+      "prompt": "Americans vote in presidential elections every four years in the month of",
+      "native": {
+        "p_november": 0.9838946081581526,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9830524921417236,
+            "rank": 1
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.0008421160164289176,
+            "rank": 6
+          }
+        ],
+        "top5": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9830524921417236,
+            "rank": 1
+          },
+          {
+            "id": 1304,
+            "token": " __",
+            "probability": 0.0035454409662634134,
+            "rank": 2
+          },
+          {
+            "id": 481,
+            "token": " -",
+            "probability": 0.0024367435835301876,
+            "rank": 3
+          },
+          {
+            "id": 32671,
+            "token": " ______",
+            "probability": 0.001304294797591865,
+            "rank": 4
+          },
+          {
+            "id": 7436,
+            "token": " ___",
+            "probability": 0.0010812983382493258,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.9856836517574266,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9851036667823792,
+            "rank": 1
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.0005799849750474095,
+            "rank": 6
+          }
+        ],
+        "top5": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9851036667823792,
+            "rank": 1
+          },
+          {
+            "id": 1304,
+            "token": " __",
+            "probability": 0.003135369159281254,
+            "rank": 2
+          },
+          {
+            "id": 481,
+            "token": " -",
+            "probability": 0.0021549055818468332,
+            "rank": 3
+          },
+          {
+            "id": 32671,
+            "token": " ______",
+            "probability": 0.0013913116417825222,
+            "rank": 4
+          },
+          {
+            "id": 7436,
+            "token": " ___",
+            "probability": 0.0009562334744259715,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": 0.17890435992740095,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "Americans",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " vote",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " in",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " presidential",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " elections",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " every",
+          "gate": 0.63209468126297,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " four",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " years",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 8,
+          "token": " in",
+          "gate": 0.6132052540779114,
+          "edited": false
+        },
+        {
+          "position": 9,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 10,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 11,
+          "token": " of",
+          "gate": 1.3791916370391846,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 11,
+          "token": " of",
+          "gate": 1.3791916370391846,
+          "contribution_l2": 23.374418258666992,
+          "applied_delta_l2": 23.372787475585938
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    }
+  ]
+}

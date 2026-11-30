@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before November · L29–T2375</title>
+<meta name="description" content="Explore where Qwen3-4B’s L29–T2375 fires before November, token by token.">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./data.js"></script><script defer src="./map.js"></script>
+</head><body>
+<header class="mast"><div class="wrap mast-inner"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> MOLT explorer</div><div class="model">Qwen3-4B <span>/</span> L29–T2375</div></div></header>
+<main class="wrap">
+<section class="intro"><div><p class="kicker">TOKEN ACTIVATIONS</p><h1>Before November</h1>
+<p class="lead">Qwen predicted November next in all five test prompts. T2375 fired on the final token in four. In the Thanksgiving example, it fired earlier on “on”, “the”, and “fourth”.</p></div>
+<aside class="key"><div class="key-title">Gate magnitude</div><div class="key-body"><div class="off"><i></i><span>0 · off</span></div><div class="positive"><div class="bar"></div><div class="bounds"><span>0.545</span><span>2.216</span></div></div></div>
+<p>Deeper orange means a stronger gate. All prompts use the same scale.</p></aside></section>
+<nav id="groups" aria-label="Prompt groups"></nav>
+<section class="panel" aria-labelledby="groupTitle"><div class="panel-head"><div><h2 id="groupTitle">Five natural prompts</h2><p id="groupNote"></p></div>
+<label class="switch"><input id="values" type="checkbox"><span class="track" aria-hidden="true"></span>Show gate values</label></div>
+<div id="cases"></div></section>
+<footer><p>Raw Qwen3-4B completions · Native L29–T2375 gate · Zero-based token positions</p>
+<details><summary>Measurement details</summary><p>Each token is colored by its gate after thresholding. A raw score above 0.5448488593 yields a positive gate. Otherwise the gate is exactly zero. Next-token predictions come from the end of each displayed prefix. P(November) adds the probabilities of the leading-space tokens “ November” and “ november”. The heat maps show native activations. The Ablations tab compares native and edited runs for the two selected prompts.</p></details></footer>
+<template id="ablation-panel"><article class="card edit-card" data-id="edit-thanksgiving">
+      <h3>U.S. Thanksgiving</h3><p class="edit-prompt">In the United States, Thanksgiving falls <mark title="Position 7, native gate 1.0065">on</mark> <mark title="Position 8, native gate 0.9877">the</mark> <mark title="Position 9, native gate 0.9484">fourth</mark> Thursday of</p>
+      <p class="positions">Edited positions 7 (on), 8 (the), 9 (fourth)</p>
+      <table><thead><tr><th scope="col">Condition</th><th scope="col">Top next token</th><th scope="col">P(November)</th></tr></thead>
+      <tbody><tr><th scope="row">Native</th><td>November</td><td>92.95%</td></tr><tr><th scope="row">T2375 removed</th><td>November</td><td>93.71%</td></tr></tbody></table>
+      <p class="effect">Change in P(November) <b>+0.76 percentage points</b></p>
+    </article>
+<article class="card edit-card" data-id="edit-election">
+      <h3>Presidential elections</h3><p class="edit-prompt">Americans vote in presidential elections every four years in the month <mark title="Position 11, native gate 1.3792">of</mark></p>
+      <p class="positions">Edited positions 11 (of)</p>
+      <table><thead><tr><th scope="col">Condition</th><th scope="col">Top next token</th><th scope="col">P(November)</th></tr></thead>
+      <tbody><tr><th scope="row">Native</th><td>November</td><td>98.39%</td></tr><tr><th scope="row">T2375 removed</th><td>November</td><td>98.57%</td></tr></tbody></table>
+      <p class="effect">Change in P(November) <b>+0.18 percentage points</b></p>
+    </article><div class="method"><p>Highlighted tokens were edited together in a single forward pass per prompt. At each marked position we subtracted L29–T2375’s native gated contribution from the layer 29 MLP output. For the election prompt, the earlier active tokens “every” and “in” retained their native contributions.</p>
+<p>The zero-strength control reproduced every native next-token logit. Repeating each ablation reproduced every edited logit. These effects apply to the two exact prompts and edit locations tested.</p>
+<a href="./ablation.json">Download measurements and top-five predictions (JSON)</a></div></template></main>
+</body></html>
