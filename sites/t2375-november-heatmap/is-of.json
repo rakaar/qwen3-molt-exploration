@@ -1,0 +1,3157 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "feature_sha256": "8ae225a36fcfd920adf9cd06aacfbcc53011343b0fbb4e8880cc7ff97111e57c",
+  "layer": 29,
+  "transform": 2375,
+  "gate_threshold": 0.5448488593101501,
+  "dtype": "bfloat16",
+  "torch": "2.7.1+cu126",
+  "transformers": "4.57.6",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "cases": [
+    {
+      "id": "ordinal-original",
+      "group": "original",
+      "cue": "ordinal",
+      "ending": "is",
+      "prompt": "the eleventh month of the year is",
+      "token_ids": [
+        1782,
+        10510,
+        44607,
+        2254,
+        315,
+        279,
+        1042,
+        374
+      ],
+      "native": {
+        "p_november": 0.6930239945650101,
+        "p_december": 0.21514683961868286,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.20389802753925323,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.48912596702575684,
+            "rank": 1
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.07500989735126495,
+            "rank": 4
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.1401369422674179,
+            "rank": 3
+          }
+        ],
+        "top5": [
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.48912596702575684,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.20389802753925323,
+            "rank": 2
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.1401369422674179,
+            "rank": 3
+          },
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.07500989735126495,
+            "rank": 4
+          },
+          {
+            "id": 220,
+            "token": " ",
+            "probability": 0.016736969351768494,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.09859450533986092,
+        "p_december": 0.8244197964668274,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.019897673279047012,
+            "rank": 5
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.0786968320608139,
+            "rank": 3
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.31125199794769287,
+            "rank": 2
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.5131677985191345,
+            "rank": 1
+          }
+        ],
+        "top5": [
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.5131677985191345,
+            "rank": 1
+          },
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.31125199794769287,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.0786968320608139,
+            "rank": 3
+          },
+          {
+            "id": 1622,
+            "token": " dec",
+            "probability": 0.02254701964557171,
+            "rank": 4
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.019897673279047012,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": -59.442948922514915,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " ele",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": "venth",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " of",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " year",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " is",
+          "gate": 1.1610143184661865,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 7,
+          "token": " is",
+          "gate": 1.1610143184661865,
+          "raw": 1.1610143184661865,
+          "contribution_l2": 17.355379104614258,
+          "applied_delta_l2": 17.357364654541016
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "election-original",
+      "group": "original",
+      "cue": "election",
+      "ending": "of",
+      "prompt": "Americans vote in presidential elections every four years in the month of",
+      "token_ids": [
+        91686,
+        6910,
+        304,
+        13318,
+        15991,
+        1449,
+        3040,
+        1635,
+        304,
+        279,
+        2254,
+        315
+      ],
+      "native": {
+        "p_november": 0.9838946081581526,
+        "p_december": 7.842070081665042e-05,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9830524921417236,
+            "rank": 1
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.0008421160164289176,
+            "rank": 6
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 7.832898700144142e-05,
+            "rank": 30
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 9.171381520900468e-08,
+            "rank": 920
+          }
+        ],
+        "top5": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9830524921417236,
+            "rank": 1
+          },
+          {
+            "id": 1304,
+            "token": " __",
+            "probability": 0.0035454409662634134,
+            "rank": 2
+          },
+          {
+            "id": 481,
+            "token": " -",
+            "probability": 0.0024367435835301876,
+            "rank": 3
+          },
+          {
+            "id": 32671,
+            "token": " ______",
+            "probability": 0.001304294797591865,
+            "rank": 4
+          },
+          {
+            "id": 7436,
+            "token": " ___",
+            "probability": 0.0010812983382493258,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.9856836517574266,
+        "p_december": 0.00012165778795036886,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9851036667823792,
+            "rank": 1
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.0005799849750474095,
+            "rank": 6
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.00012157145101809874,
+            "rank": 22
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 8.633693227011463e-08,
+            "rank": 849
+          }
+        ],
+        "top5": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.9851036667823792,
+            "rank": 1
+          },
+          {
+            "id": 1304,
+            "token": " __",
+            "probability": 0.003135369159281254,
+            "rank": 2
+          },
+          {
+            "id": 481,
+            "token": " -",
+            "probability": 0.0021549055818468332,
+            "rank": 3
+          },
+          {
+            "id": 32671,
+            "token": " ______",
+            "probability": 0.0013913116417825222,
+            "rank": 4
+          },
+          {
+            "id": 7436,
+            "token": " ___",
+            "probability": 0.0009562334744259715,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": 0.17890435992740095,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "Americans",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " vote",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " in",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " presidential",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " elections",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " every",
+          "gate": 0.63209468126297,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " four",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " years",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 8,
+          "token": " in",
+          "gate": 0.6132052540779114,
+          "edited": false
+        },
+        {
+          "position": 9,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 10,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 11,
+          "token": " of",
+          "gate": 1.3791916370391846,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 11,
+          "token": " of",
+          "gate": 1.3791916370391846,
+          "raw": 1.3791916370391846,
+          "contribution_l2": 23.374418258666992,
+          "applied_delta_l2": 23.372787475585938
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "ordinal-literal",
+      "group": "last-token substitution",
+      "cue": "ordinal",
+      "ending": "of",
+      "prompt": "the eleventh month of the year of",
+      "token_ids": [
+        1782,
+        10510,
+        44607,
+        2254,
+        315,
+        279,
+        1042,
+        315
+      ],
+      "native": {
+        "p_november": 7.750842632958665e-05,
+        "p_december": 0.00016338585555786267,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 2.4866352760000154e-05,
+            "rank": 948
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 5.26420735695865e-05,
+            "rank": 510
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 8.679209713591263e-05,
+            "rank": 327
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 7.659375842195004e-05,
+            "rank": 375
+          }
+        ],
+        "top5": [
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.45407408475875854,
+            "rank": 1
+          },
+          {
+            "id": 220,
+            "token": " ",
+            "probability": 0.2144894152879715,
+            "rank": 2
+          },
+          {
+            "id": 1039,
+            "token": " our",
+            "probability": 0.07890623807907104,
+            "rank": 3
+          },
+          {
+            "id": 20839,
+            "token": " grace",
+            "probability": 0.012100663967430592,
+            "rank": 4
+          },
+          {
+            "id": 264,
+            "token": " a",
+            "probability": 0.010678798891603947,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 7.750842632958665e-05,
+        "p_december": 0.00016338585555786267,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 2.4866352760000154e-05,
+            "rank": 948
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 5.26420735695865e-05,
+            "rank": 510
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 8.679209713591263e-05,
+            "rank": 327
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 7.659375842195004e-05,
+            "rank": 375
+          }
+        ],
+        "top5": [
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.45407408475875854,
+            "rank": 1
+          },
+          {
+            "id": 220,
+            "token": " ",
+            "probability": 0.2144894152879715,
+            "rank": 2
+          },
+          {
+            "id": 1039,
+            "token": " our",
+            "probability": 0.07890623807907104,
+            "rank": 3
+          },
+          {
+            "id": 20839,
+            "token": " grace",
+            "probability": 0.012100663967430592,
+            "rank": 4
+          },
+          {
+            "id": 264,
+            "token": " a",
+            "probability": 0.010678798891603947,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": 0.0,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " ele",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": "venth",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " of",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " year",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " of",
+          "gate": 0.0,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 7,
+          "token": " of",
+          "gate": 0.0,
+          "raw": -0.8459141850471497,
+          "contribution_l2": 0.0,
+          "applied_delta_l2": 0.0
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "election-literal",
+      "group": "last-token substitution",
+      "cue": "election",
+      "ending": "is",
+      "prompt": "Americans vote in presidential elections every four years in the month is",
+      "token_ids": [
+        91686,
+        6910,
+        304,
+        13318,
+        15991,
+        1449,
+        3040,
+        1635,
+        304,
+        279,
+        2254,
+        374
+      ],
+      "native": {
+        "p_november": 0.2510209148749709,
+        "p_december": 0.010735665695392527,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.2404560148715973,
+            "rank": 1
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.010564900003373623,
+            "rank": 19
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.010564900003373623,
+            "rank": 19
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.0001707656920189038,
+            "rank": 197
+          }
+        ],
+        "top5": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.2404560148715973,
+            "rank": 1
+          },
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.11358337849378586,
+            "rank": 2
+          },
+          {
+            "id": 5990,
+            "token": " usually",
+            "probability": 0.06889180094003677,
+            "rank": 3
+          },
+          {
+            "id": 432,
+            "token": " it",
+            "probability": 0.028718376532197,
+            "rank": 4
+          },
+          {
+            "id": 892,
+            "token": " which",
+            "probability": 0.0253438763320446,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.2510209148749709,
+        "p_december": 0.010735665695392527,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.2404560148715973,
+            "rank": 1
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.010564900003373623,
+            "rank": 19
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.010564900003373623,
+            "rank": 19
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.0001707656920189038,
+            "rank": 197
+          }
+        ],
+        "top5": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.2404560148715973,
+            "rank": 1
+          },
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.11358337849378586,
+            "rank": 2
+          },
+          {
+            "id": 5990,
+            "token": " usually",
+            "probability": 0.06889180094003677,
+            "rank": 3
+          },
+          {
+            "id": 432,
+            "token": " it",
+            "probability": 0.028718376532197,
+            "rank": 4
+          },
+          {
+            "id": 892,
+            "token": " which",
+            "probability": 0.0253438763320446,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": 0.0,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "Americans",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " vote",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " in",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " presidential",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " elections",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " every",
+          "gate": 0.63209468126297,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " four",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " years",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 8,
+          "token": " in",
+          "gate": 0.6132052540779114,
+          "edited": false
+        },
+        {
+          "position": 9,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 10,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 11,
+          "token": " is",
+          "gate": 0.0,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 11,
+          "token": " is",
+          "gate": 0.0,
+          "raw": 0.16752749681472778,
+          "contribution_l2": 0.0,
+          "applied_delta_l2": 0.0
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "ordinal-no-article",
+      "group": "article check",
+      "cue": "ordinal",
+      "ending": "is",
+      "prompt": "eleventh month of the year is",
+      "token_ids": [
+        10068,
+        44607,
+        2254,
+        315,
+        279,
+        1042,
+        374
+      ],
+      "native": {
+        "p_november": 0.213907890021801,
+        "p_december": 0.6309443190693855,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.16148227453231812,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.05242561548948288,
+            "rank": 4
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.5636284947395325,
+            "rank": 1
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.06731582432985306,
+            "rank": 3
+          }
+        ],
+        "top5": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.5636284947395325,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.16148227453231812,
+            "rank": 2
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.06731582432985306,
+            "rank": 3
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.05242561548948288,
+            "rank": 4
+          },
+          {
+            "id": 2598,
+            "token": " called",
+            "probability": 0.021854247897863388,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.028780329041182995,
+        "p_december": 0.8425677642226219,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.020312724635004997,
+            "rank": 3
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.008467604406177998,
+            "rank": 8
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.7622293829917908,
+            "rank": 1
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.08033838123083115,
+            "rank": 2
+          }
+        ],
+        "top5": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.7622293829917908,
+            "rank": 1
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.08033838123083115,
+            "rank": 2
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.020312724635004997,
+            "rank": 3
+          },
+          {
+            "id": 2598,
+            "token": " called",
+            "probability": 0.015819566324353218,
+            "rank": 4
+          },
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.010872618295252323,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": -18.5127560980618,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "ele",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": "venth",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " of",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " year",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " is",
+          "gate": 1.1966478824615479,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 6,
+          "token": " is",
+          "gate": 1.1966478824615479,
+          "raw": 1.1966478824615479,
+          "contribution_l2": 16.277446746826172,
+          "applied_delta_l2": 16.27951431274414
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "statement-ordinal-is",
+      "group": "statement",
+      "cue": "ordinal",
+      "ending": "is",
+      "prompt": "the eleventh month of the year is",
+      "token_ids": [
+        1782,
+        10510,
+        44607,
+        2254,
+        315,
+        279,
+        1042,
+        374
+      ],
+      "native": {
+        "p_november": 0.6930239945650101,
+        "p_december": 0.21514683961868286,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.20389802753925323,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.48912596702575684,
+            "rank": 1
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.07500989735126495,
+            "rank": 4
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.1401369422674179,
+            "rank": 3
+          }
+        ],
+        "top5": [
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.48912596702575684,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.20389802753925323,
+            "rank": 2
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.1401369422674179,
+            "rank": 3
+          },
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.07500989735126495,
+            "rank": 4
+          },
+          {
+            "id": 220,
+            "token": " ",
+            "probability": 0.016736969351768494,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.09859450533986092,
+        "p_december": 0.8244197964668274,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.019897673279047012,
+            "rank": 5
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.0786968320608139,
+            "rank": 3
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.31125199794769287,
+            "rank": 2
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.5131677985191345,
+            "rank": 1
+          }
+        ],
+        "top5": [
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.5131677985191345,
+            "rank": 1
+          },
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.31125199794769287,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.0786968320608139,
+            "rank": 3
+          },
+          {
+            "id": 1622,
+            "token": " dec",
+            "probability": 0.02254701964557171,
+            "rank": 4
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.019897673279047012,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": -59.442948922514915,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " ele",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": "venth",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " of",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " year",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " is",
+          "gate": 1.1610143184661865,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 7,
+          "token": " is",
+          "gate": 1.1610143184661865,
+          "raw": 1.1610143184661865,
+          "contribution_l2": 17.355379104614258,
+          "applied_delta_l2": 17.357364654541016
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "statement-ordinal-of",
+      "group": "statement",
+      "cue": "ordinal",
+      "ending": "of",
+      "prompt": "the eleventh month of the year is the month of",
+      "token_ids": [
+        1782,
+        10510,
+        44607,
+        2254,
+        315,
+        279,
+        1042,
+        374,
+        279,
+        2254,
+        315
+      ],
+      "native": {
+        "p_november": 0.6479292958974838,
+        "p_december": 0.21629293262958527,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.24461965262889862,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.4033096432685852,
+            "rank": 1
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.1681244671344757,
+            "rank": 3
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.04816846549510956,
+            "rank": 5
+          }
+        ],
+        "top5": [
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.4033096432685852,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.24461965262889862,
+            "rank": 2
+          },
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.1681244671344757,
+            "rank": 3
+          },
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.05458202213048935,
+            "rank": 4
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.04816846549510956,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.29047971218824387,
+        "p_december": 0.5583679899573326,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.08546347171068192,
+            "rank": 4
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.20501624047756195,
+            "rank": 2
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.4340193569660187,
+            "rank": 1
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.12434863299131393,
+            "rank": 3
+          }
+        ],
+        "top5": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.4340193569660187,
+            "rank": 1
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.20501624047756195,
+            "rank": 2
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.12434863299131393,
+            "rank": 3
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.08546347171068192,
+            "rank": 4
+          },
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.05873813107609749,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": -35.744958370923996,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " ele",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": "venth",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " of",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " year",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " is",
+          "gate": 1.1610143184661865,
+          "edited": false
+        },
+        {
+          "position": 8,
+          "token": " the",
+          "gate": 1.321493148803711,
+          "edited": false
+        },
+        {
+          "position": 9,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 10,
+          "token": " of",
+          "gate": 1.1215548515319824,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 10,
+          "token": " of",
+          "gate": 1.1215548515319824,
+          "raw": 1.1215548515319824,
+          "contribution_l2": 15.6029634475708,
+          "applied_delta_l2": 15.605111122131348
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "statement-election-is",
+      "group": "statement",
+      "cue": "election",
+      "ending": "is",
+      "prompt": "the month in which Americans vote in presidential elections every four years is",
+      "token_ids": [
+        1782,
+        2254,
+        304,
+        892,
+        8877,
+        6910,
+        304,
+        13318,
+        15991,
+        1449,
+        3040,
+        1635,
+        374
+      ],
+      "native": {
+        "p_november": 0.3546249270439148,
+        "p_december": 0.0015971306711435318,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.07897502183914185,
+            "rank": 3
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.27564990520477295,
+            "rank": 1
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.0006029817741364241,
+            "rank": 65
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.0009941488970071077,
+            "rank": 52
+          }
+        ],
+        "top5": [
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.27564990520477295,
+            "rank": 1
+          },
+          {
+            "id": 271,
+            "token": "\n\n",
+            "probability": 0.08949042111635208,
+            "rank": 2
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.07897502183914185,
+            "rank": 3
+          },
+          {
+            "id": 198,
+            "token": "\n",
+            "probability": 0.07897502183914185,
+            "rank": 3
+          },
+          {
+            "id": 25,
+            "token": ":",
+            "probability": 0.04790076985955238,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.3546249270439148,
+        "p_december": 0.0015971306711435318,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.07897502183914185,
+            "rank": 3
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.27564990520477295,
+            "rank": 1
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.0006029817741364241,
+            "rank": 65
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.0009941488970071077,
+            "rank": 52
+          }
+        ],
+        "top5": [
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.27564990520477295,
+            "rank": 1
+          },
+          {
+            "id": 271,
+            "token": "\n\n",
+            "probability": 0.08949042111635208,
+            "rank": 2
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.07897502183914185,
+            "rank": 3
+          },
+          {
+            "id": 198,
+            "token": "\n",
+            "probability": 0.07897502183914185,
+            "rank": 3
+          },
+          {
+            "id": 25,
+            "token": ":",
+            "probability": 0.04790076985955238,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": 0.0,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " in",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " which",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " Americans",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " vote",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " in",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " presidential",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 8,
+          "token": " elections",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 9,
+          "token": " every",
+          "gate": 1.0022752285003662,
+          "edited": false
+        },
+        {
+          "position": 10,
+          "token": " four",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 11,
+          "token": " years",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 12,
+          "token": " is",
+          "gate": 0.0,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 12,
+          "token": " is",
+          "gate": 0.0,
+          "raw": 0.08505362272262573,
+          "contribution_l2": 0.0,
+          "applied_delta_l2": 0.0
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "statement-election-of",
+      "group": "statement",
+      "cue": "election",
+      "ending": "of",
+      "prompt": "the month in which Americans vote in presidential elections every four years is the month of",
+      "token_ids": [
+        1782,
+        2254,
+        304,
+        892,
+        8877,
+        6910,
+        304,
+        13318,
+        15991,
+        1449,
+        3040,
+        1635,
+        374,
+        279,
+        2254,
+        315
+      ],
+      "native": {
+        "p_november": 0.39885829389095306,
+        "p_december": 0.0007240806735353544,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.13906000554561615,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.2597982883453369,
+            "rank": 1
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.0002225520001957193,
+            "rank": 127
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.0005015286733396351,
+            "rank": 77
+          }
+        ],
+        "top5": [
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.2597982883453369,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.13906000554561615,
+            "rank": 2
+          },
+          {
+            "id": 1128,
+            "token": " what",
+            "probability": 0.08434414863586426,
+            "rank": 3
+          },
+          {
+            "id": 1304,
+            "token": " __",
+            "probability": 0.05115731060504913,
+            "rank": 4
+          },
+          {
+            "id": 198,
+            "token": "\n",
+            "probability": 0.045146167278289795,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.40920189023017883,
+        "p_december": 0.0008408925787080079,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.13128069043159485,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.277921199798584,
+            "rank": 1
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.0002697762392926961,
+            "rank": 113
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 0.0005711163394153118,
+            "rank": 76
+          }
+        ],
+        "top5": [
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 0.277921199798584,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.13128069043159485,
+            "rank": 2
+          },
+          {
+            "id": 1128,
+            "token": " what",
+            "probability": 0.07962576299905777,
+            "rank": 3
+          },
+          {
+            "id": 1304,
+            "token": " __",
+            "probability": 0.048295460641384125,
+            "rank": 4
+          },
+          {
+            "id": 198,
+            "token": "\n",
+            "probability": 0.04262059926986694,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": 1.034359633922577,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " in",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " which",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " Americans",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " vote",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " in",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " presidential",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 8,
+          "token": " elections",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 9,
+          "token": " every",
+          "gate": 1.0022752285003662,
+          "edited": false
+        },
+        {
+          "position": 10,
+          "token": " four",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 11,
+          "token": " years",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 12,
+          "token": " is",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 13,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 14,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 15,
+          "token": " of",
+          "gate": 0.879281222820282,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 15,
+          "token": " of",
+          "gate": 0.879281222820282,
+          "raw": 0.879281222820282,
+          "contribution_l2": 11.012462615966797,
+          "applied_delta_l2": 11.013140678405762
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "question-ordinal-is",
+      "group": "question",
+      "cue": "ordinal",
+      "ending": "is",
+      "prompt": "Which month is the eleventh month of the year?\nThe answer is",
+      "token_ids": [
+        23085,
+        2254,
+        374,
+        279,
+        10510,
+        44607,
+        2254,
+        315,
+        279,
+        1042,
+        5267,
+        785,
+        4226,
+        374
+      ],
+      "native": {
+        "p_november": 0.02875485531058075,
+        "p_december": 0.9522261958800584,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.02875472605228424,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 1.2925829651067033e-07,
+            "rank": 109
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.9522257447242737,
+            "rank": 1
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 4.5115578473087226e-07,
+            "rank": 66
+          }
+        ],
+        "top5": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.9522257447242737,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.02875472605228424,
+            "rank": 2
+          },
+          {
+            "id": 25,
+            "token": ":",
+            "probability": 0.010578272864222527,
+            "rank": 3
+          },
+          {
+            "id": 29235,
+            "token": " twelve",
+            "probability": 0.0038915290497243404,
+            "rank": 4
+          },
+          {
+            "id": 6527,
+            "token": " October",
+            "probability": 0.0016222307458519936,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.02875485531058075,
+        "p_december": 0.9522261958800584,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.02875472605228424,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 1.2925829651067033e-07,
+            "rank": 109
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.9522257447242737,
+            "rank": 1
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 4.5115578473087226e-07,
+            "rank": 66
+          }
+        ],
+        "top5": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.9522257447242737,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.02875472605228424,
+            "rank": 2
+          },
+          {
+            "id": 25,
+            "token": ":",
+            "probability": 0.010578272864222527,
+            "rank": 3
+          },
+          {
+            "id": 29235,
+            "token": " twelve",
+            "probability": 0.0038915290497243404,
+            "rank": 4
+          },
+          {
+            "id": 6527,
+            "token": " October",
+            "probability": 0.0016222307458519936,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": 0.0,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "Which",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " is",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " ele",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": "venth",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " of",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 8,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 9,
+          "token": " year",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 10,
+          "token": "?\n",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 11,
+          "token": "The",
+          "gate": 1.166381597518921,
+          "edited": false
+        },
+        {
+          "position": 12,
+          "token": " answer",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 13,
+          "token": " is",
+          "gate": 0.0,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 13,
+          "token": " is",
+          "gate": 0.0,
+          "raw": 0.1748165488243103,
+          "contribution_l2": 0.0,
+          "applied_delta_l2": 0.0
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "question-ordinal-of",
+      "group": "question",
+      "cue": "ordinal",
+      "ending": "of",
+      "prompt": "Which month is the eleventh month of the year?\nThey are asking for the month of",
+      "token_ids": [
+        23085,
+        2254,
+        374,
+        279,
+        10510,
+        44607,
+        2254,
+        315,
+        279,
+        1042,
+        5267,
+        6865,
+        525,
+        10161,
+        369,
+        279,
+        2254,
+        315
+      ],
+      "native": {
+        "p_november": 0.0019218778802496672,
+        "p_december": 0.0003332446778756548,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.0019161486998200417,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 5.729180429625558e-06,
+            "rank": 50
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.0003329767205286771,
+            "rank": 8
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 2.679573469777097e-07,
+            "rank": 300
+          }
+        ],
+        "top5": [
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.9925895929336548,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.0019161486998200417,
+            "rank": 2
+          },
+          {
+            "id": 892,
+            "token": " which",
+            "probability": 0.0010256405221298337,
+            "rank": 3
+          },
+          {
+            "id": 220,
+            "token": " ",
+            "probability": 0.0009051245870068669,
+            "rank": 4
+          },
+          {
+            "id": 1042,
+            "token": " year",
+            "probability": 0.0007049117120914161,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.0019218778802496672,
+        "p_december": 0.0003332446778756548,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.0019161486998200417,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 5.729180429625558e-06,
+            "rank": 50
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 0.0003329767205286771,
+            "rank": 8
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 2.679573469777097e-07,
+            "rank": 300
+          }
+        ],
+        "top5": [
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.9925895929336548,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.0019161486998200417,
+            "rank": 2
+          },
+          {
+            "id": 892,
+            "token": " which",
+            "probability": 0.0010256405221298337,
+            "rank": 3
+          },
+          {
+            "id": 220,
+            "token": " ",
+            "probability": 0.0009051245870068669,
+            "rank": 4
+          },
+          {
+            "id": 1042,
+            "token": " year",
+            "probability": 0.0007049117120914161,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": 0.0,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "Which",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " is",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " ele",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": "venth",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " of",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 8,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 9,
+          "token": " year",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 10,
+          "token": "?\n",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 11,
+          "token": "They",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 12,
+          "token": " are",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 13,
+          "token": " asking",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 14,
+          "token": " for",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 15,
+          "token": " the",
+          "gate": 1.560210943222046,
+          "edited": false
+        },
+        {
+          "position": 16,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 17,
+          "token": " of",
+          "gate": 0.0,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 17,
+          "token": " of",
+          "gate": 0.0,
+          "raw": 0.32128602266311646,
+          "contribution_l2": 0.0,
+          "applied_delta_l2": 0.0
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "question-election-is",
+      "group": "question",
+      "cue": "election",
+      "ending": "is",
+      "prompt": "In which month do Americans vote in presidential elections every four years?\nThe answer is",
+      "token_ids": [
+        641,
+        892,
+        2254,
+        653,
+        8877,
+        6910,
+        304,
+        13318,
+        15991,
+        1449,
+        3040,
+        1635,
+        5267,
+        785,
+        4226,
+        374
+      ],
+      "native": {
+        "p_november": 0.4938709458729136,
+        "p_december": 1.9789820466353802e-05,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.49380189180374146,
+            "rank": 1
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 6.905406917212531e-05,
+            "rank": 11
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 1.9784318283200264e-05,
+            "rank": 16
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 5.5021831535384536e-09,
+            "rank": 422
+          }
+        ],
+        "top5": [
+          {
+            "id": 25,
+            "token": ":",
+            "probability": 0.49380189180374146,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.49380189180374146,
+            "rank": 1
+          },
+          {
+            "id": 510,
+            "token": ":\n",
+            "probability": 0.004272223450243473,
+            "rank": 3
+          },
+          {
+            "id": 304,
+            "token": " in",
+            "probability": 0.004272223450243473,
+            "rank": 3
+          },
+          {
+            "id": 6527,
+            "token": " October",
+            "probability": 0.001571663306094706,
+            "rank": 5
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 0.43162107669195393,
+        "p_december": 3.231026396033343e-05,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.43154358863830566,
+            "rank": 2
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 7.748805364826694e-05,
+            "rank": 11
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 3.230182483093813e-05,
+            "rank": 16
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 8.439129395299005e-09,
+            "rank": 358
+          }
+        ],
+        "top5": [
+          {
+            "id": 25,
+            "token": ":",
+            "probability": 0.5541129112243652,
+            "rank": 1
+          },
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 0.43154358863830566,
+            "rank": 2
+          },
+          {
+            "id": 304,
+            "token": " in",
+            "probability": 0.0047940160147845745,
+            "rank": 3
+          },
+          {
+            "id": 510,
+            "token": ":\n",
+            "probability": 0.00423070415854454,
+            "rank": 4
+          },
+          {
+            "id": 6527,
+            "token": " October",
+            "probability": 0.0029077178332954645,
+            "rank": 5
+          }
+        ]
+      },
+      "delta_november_pp": -6.224986918095965,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "In",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " which",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " do",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " Americans",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " vote",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " in",
+          "gate": 0.6004624962806702,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " presidential",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 8,
+          "token": " elections",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 9,
+          "token": " every",
+          "gate": 0.9132401347160339,
+          "edited": false
+        },
+        {
+          "position": 10,
+          "token": " four",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 11,
+          "token": " years",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 12,
+          "token": "?\n",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 13,
+          "token": "The",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 14,
+          "token": " answer",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 15,
+          "token": " is",
+          "gate": 0.65411776304245,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 15,
+          "token": " is",
+          "gate": 0.65411776304245,
+          "raw": 0.65411776304245,
+          "contribution_l2": 7.610853672027588,
+          "applied_delta_l2": 7.607809066772461
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    },
+    {
+      "id": "question-election-of",
+      "group": "question",
+      "cue": "election",
+      "ending": "of",
+      "prompt": "In which month do Americans vote in presidential elections every four years?\nThey are asking for the month of",
+      "token_ids": [
+        641,
+        892,
+        2254,
+        653,
+        8877,
+        6910,
+        304,
+        13318,
+        15991,
+        1449,
+        3040,
+        1635,
+        5267,
+        6865,
+        525,
+        10161,
+        369,
+        279,
+        2254,
+        315
+      ],
+      "native": {
+        "p_november": 5.2574487938272796e-05,
+        "p_december": 7.084096862008948e-06,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 5.226371649769135e-05,
+            "rank": 30
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 3.107714405814477e-07,
+            "rank": 505
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 7.073125289025484e-06,
+            "rank": 71
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 1.0971572983464739e-08,
+            "rank": 4235
+          }
+        ],
+        "top5": [
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.9543659090995789,
+            "rank": 1
+          },
+          {
+            "id": 13318,
+            "token": " presidential",
+            "probability": 0.01361329760402441,
+            "rank": 2
+          },
+          {
+            "id": 15668,
+            "token": " voting",
+            "probability": 0.0064304666593670845,
+            "rank": 3
+          },
+          {
+            "id": 2274,
+            "token": " US",
+            "probability": 0.003900275332853198,
+            "rank": 4
+          },
+          {
+            "id": 264,
+            "token": " a",
+            "probability": 0.003900275332853198,
+            "rank": 4
+          }
+        ]
+      },
+      "ablated": {
+        "p_november": 5.2574487938272796e-05,
+        "p_december": 7.084096862008948e-06,
+        "november_tokens": [
+          {
+            "id": 6702,
+            "token": " November",
+            "probability": 5.226371649769135e-05,
+            "rank": 30
+          },
+          {
+            "id": 84223,
+            "token": " november",
+            "probability": 3.107714405814477e-07,
+            "rank": 505
+          }
+        ],
+        "december_tokens": [
+          {
+            "id": 6652,
+            "token": " December",
+            "probability": 7.073125289025484e-06,
+            "rank": 71
+          },
+          {
+            "id": 89011,
+            "token": " december",
+            "probability": 1.0971572983464739e-08,
+            "rank": 4235
+          }
+        ],
+        "top5": [
+          {
+            "id": 279,
+            "token": " the",
+            "probability": 0.9543659090995789,
+            "rank": 1
+          },
+          {
+            "id": 13318,
+            "token": " presidential",
+            "probability": 0.01361329760402441,
+            "rank": 2
+          },
+          {
+            "id": 15668,
+            "token": " voting",
+            "probability": 0.0064304666593670845,
+            "rank": 3
+          },
+          {
+            "id": 2274,
+            "token": " US",
+            "probability": 0.003900275332853198,
+            "rank": 4
+          },
+          {
+            "id": 264,
+            "token": " a",
+            "probability": 0.003900275332853198,
+            "rank": 4
+          }
+        ]
+      },
+      "delta_november_pp": 0.0,
+      "native_token_trace": [
+        {
+          "position": 0,
+          "token": "In",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 1,
+          "token": " which",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 2,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 3,
+          "token": " do",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 4,
+          "token": " Americans",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 5,
+          "token": " vote",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 6,
+          "token": " in",
+          "gate": 0.6128959059715271,
+          "edited": false
+        },
+        {
+          "position": 7,
+          "token": " presidential",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 8,
+          "token": " elections",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 9,
+          "token": " every",
+          "gate": 0.9146164059638977,
+          "edited": false
+        },
+        {
+          "position": 10,
+          "token": " four",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 11,
+          "token": " years",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 12,
+          "token": "?\n",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 13,
+          "token": "They",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 14,
+          "token": " are",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 15,
+          "token": " asking",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 16,
+          "token": " for",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 17,
+          "token": " the",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 18,
+          "token": " month",
+          "gate": 0.0,
+          "edited": false
+        },
+        {
+          "position": 19,
+          "token": " of",
+          "gate": 0.0,
+          "edited": true
+        }
+      ],
+      "sites": [
+        {
+          "position": 19,
+          "token": " of",
+          "gate": 0.0,
+          "raw": -0.2520254850387573,
+          "contribution_l2": 0.0,
+          "applied_delta_l2": 0.0
+        }
+      ],
+      "unchanged_other_mlp_positions": true,
+      "sham_matches_native_all_logits": true,
+      "repeat_matches_ablated_all_logits": true,
+      "unhooked_replay_matches_native_all_logits": true
+    }
+  ]
+}

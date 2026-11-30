@@ -4,7 +4,7 @@
 <title>Before November · L29–T2375</title>
 <meta name="description" content="Explore where Qwen3-4B’s L29–T2375 fires before November, token by token.">
 <link rel="stylesheet" href="./style.css">
-<script defer src="./data.js"></script><script defer src="./map.js"></script>
+<script defer src="./data.js"></script><script defer src="./is-of.js"></script><script defer src="./map.js"></script>
 </head><body>
 <header class="mast"><div class="wrap mast-inner"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> MOLT explorer</div><div class="model">Qwen3-4B <span>/</span> L29–T2375</div></div></header>
 <main class="wrap">
@@ -17,7 +17,7 @@
 <label class="switch"><input id="values" type="checkbox"><span class="track" aria-hidden="true"></span>Show gate values</label></div>
 <div id="cases"></div></section>
 <footer><p>Raw Qwen3-4B completions · Native L29–T2375 gate · Zero-based token positions</p>
-<details><summary>Measurement details</summary><p>Each token is colored by its gate after thresholding. A raw score above 0.5448488593 yields a positive gate. Otherwise the gate is exactly zero. Next-token predictions come from the end of each displayed prefix. P(November) adds the probabilities of the leading-space tokens “ November” and “ november”. The heat maps show native activations. The Ablations tab compares native and edited runs for the two selected prompts.</p></details></footer>
+<details><summary>Measurement details</summary><p>Each token is colored by its gate after thresholding. A raw score above 0.5448488593 yields a positive gate. Otherwise the gate is exactly zero. Next-token predictions come from the end of each displayed prefix. P(November) adds the probabilities of the leading-space tokens “ November” and “ november”. The heat maps show native activations. The Ablations and is vs of tabs compare native and edited next-token predictions. P(December) also sums its uppercase and lowercase leading-space tokens.</p></details></footer>
 <template id="ablation-panel"><article class="card edit-card" data-id="edit-thanksgiving">
       <h3>U.S. Thanksgiving</h3><p class="edit-prompt">In the United States, Thanksgiving falls <mark title="Position 7, native gate 1.0065">on</mark> <mark title="Position 8, native gate 0.9877">the</mark> <mark title="Position 9, native gate 0.9484">fourth</mark> Thursday of</p>
       <p class="positions">Edited positions 7 (on), 8 (the), 9 (fourth)</p>

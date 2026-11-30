@@ -1,5 +1,6 @@
 const groups = [
   {id:'new', tab:'Natural prompts', title:'Five natural prompts', note:'Select a token to inspect its score. A dashed outline marks the last input token.'},
+  {id:'is-of', tab:'is vs of', title:'Does the last word explain the flip?', note:'The ordinal prompt flipped to December with either ending. Several election prompts kept November even when T2375 fired on “is”.'},
   {id:'ablation', tab:'Ablations', title:'Does Qwen still predict November?', note:'November stayed rank 1 in both prompts. Orange marks the tokens where we removed T2375’s contribution.'},
   {id:'reference', tab:'References', title:'Reference prompts', note:'Compare the ordinal prompt, the original Diwali sentence, and its full conversation prefix.'},
   {id:'control', tab:'October controls', title:'October controls', note:'Both prompts lead Qwen to predict October. Every input token has a zero gate.'},
@@ -36,13 +37,17 @@ function renderCard(row) {
   next.append(element('b',null,row.top5[0].token.trim()));
   result.append(next,element('span','prob','P(November) '+percent(row.months.November.prob)));
   header.append(element('h3',null,titles[row.id]),result);
+  card.append(header,...tokenMap(row.tokens));
+  return card;
+}
+function tokenMap(tokens) {
   const sentence=element('div','sentence');
   const inspector=element('div','inspector');
   inspector.hidden=true;
   inspector.setAttribute('aria-live','polite');
   let word=null;
   let selected=null;
-  row.tokens.forEach((t,i)=>{
+  tokens.forEach((t,i)=>{
     if (!word || /^\s/.test(t.token) || t.token.startsWith('<|')) {
       if (/^ /.test(t.token)) sentence.append(' ');
       word=element('span','word');
@@ -53,7 +58,7 @@ function renderCard(row) {
     button.type='button';
     button.dataset.position=i;
     button.setAttribute('aria-pressed','false');
-    const last=i===row.tokens.length-1;
+    const last=i===tokens.length-1;
     if(last) button.classList.add('final');
     if(t.token.startsWith('<|')) button.classList.add('special');
     if(t.gate>0){
@@ -66,7 +71,8 @@ function renderCard(row) {
     }
     button.append(element('span','piece',visible),element('span','value',t.gate===0?'0':t.gate.toFixed(2)));
     const token=JSON.stringify(t.token);
-    const label='Position '+i+' · '+token+' · gate '+t.gate+' · raw '+t.raw;
+    const rawText=t.raw===undefined?'':' · raw '+t.raw;
+    const label='Position '+i+' · '+token+' · gate '+t.gate+rawText;
     button.title=label;
     button.setAttribute('aria-label',label+(last?' · final input token':''));
     button.addEventListener('click',()=>{
@@ -74,7 +80,7 @@ function renderCard(row) {
       if(selected===button){selected=null;inspector.hidden=true;return;}
       selected=button;
       button.setAttribute('aria-pressed','true');
-      inspector.replaceChildren(element('b',null,'Token '+i+' '+token),' · Gate '+t.gate+' · Raw '+t.raw+' · ID '+t.id+(last?' · Final input token':''));
+      inspector.replaceChildren(element('b',null,'Token '+i+' '+token),' · Gate '+t.gate+rawText+' · ID '+t.id+(last?' · Final input token':''));
       inspector.hidden=false;
     });
     word.append(button);
@@ -83,8 +89,7 @@ function renderCard(row) {
       word=null;
     }
   });
-  card.append(header,sentence,inspector);
-  return card;
+  return [sentence,inspector];
 }
 const nav=document.querySelector('#groups');
 function showGroup(id) {
@@ -94,7 +99,9 @@ function showGroup(id) {
   const ablation = group.id==='ablation';
   document.querySelector('.switch').hidden = ablation;
   const cards = document.querySelector('#cases');
-  if (ablation) {
+  if (group.id==='is-of') {
+    showEndingStudy(cards);
+  } else if (ablation) {
     cards.replaceChildren(document.querySelector('#ablation-panel').content.cloneNode(true));
   } else {
     cards.replaceChildren(...study.rows.filter(r=>r.group===group.id).map(renderCard));
@@ -104,7 +111,7 @@ function showGroup(id) {
 for(const g of groups){
   const button=element('button',null,g.tab);
   button.type='button';button.dataset.group=g.id;
-  button.append(element('b',null,g.id==='ablation' ? document.querySelector('#ablation-panel').content.querySelectorAll('article').length : study.rows.filter(r=>r.group===g.id).length));
+  if(g.id!=='is-of') button.append(element('b',null,g.id==='ablation' ? document.querySelector('#ablation-panel').content.querySelectorAll('article').length : study.rows.filter(r=>r.group===g.id).length));
   button.addEventListener('click',()=>{location.hash=g.id; showGroup(g.id);});
   nav.append(button);
 }
